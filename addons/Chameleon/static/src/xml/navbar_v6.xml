@@ -13,18 +13,19 @@
                             <small>ERP / CRM · v6</small>
                         </span>
                         <button class="dac_v6_tool_button dac_v6_collapse_top" type="button"
-                                t-att-title="dacSidebarState.collapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar'"
-                                t-att-aria-label="dacSidebarState.collapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar'"
+                                t-att-title="dacMobileSidebarState.open ? 'Đóng điều hướng' : 'Mở điều hướng'"
+                                t-att-aria-label="dacMobileSidebarState.open ? 'Đóng điều hướng' : 'Mở điều hướng'"
+                                t-att-aria-expanded="dacMobileSidebarState.open"
                                 t-on-click="toggleDacSidebar">
                             <i class="fa fa-bars"/>
                         </button>
                     </div>
 
                     <div t-attf-class="dac_v6_tools {{ dacMessagesVisible ? 'has-messages' : 'without-messages' }} {{ dacRole === 'design' ? 'dac_v6_tools_design' : '' }}" role="search">
-                        <label class="dac_v6_search">
+                        <label class="dac_v6_search" t-on-click="openDacGlobalSearch">
                             <i class="fa fa-search" aria-hidden="true"/>
                             <input type="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm toàn cục"
-                                   readonly="readonly" t-on-click="openDacGlobalSearch"/>
+                                   readonly="readonly"/>
                             <span class="key-search">Ctrl K</span>
                         </label>
                         <button class="dac_v6_tool_button" type="button" title="Làm mới trang"
@@ -137,7 +138,7 @@
                         <footer class="dac_v6_search_footer"><span>↑↓ Di chuyển</span><span>↵ Mở</span><span>Esc Đóng</span></footer>
                     </section>
                 </div>
-+                <div t-if="dacActivityState.open" class="dac_v6_activity_backdrop" t-on-click="closeDacActivitiesFromBackdrop">
+                <div t-if="dacActivityState.open" class="dac_v6_activity_backdrop" t-on-click="closeDacActivitiesFromBackdrop">
                     <section class="dac_v6_activity_dialog" role="dialog" aria-modal="true" aria-label="Thông báo">
                         <header>
                             <h2>Thông báo</h2>

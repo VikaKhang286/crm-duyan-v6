@@ -787,13 +787,532 @@
         margin: 0 !important;
     }
 
-    html body.o_web_client > aside.dac_v6_shell { grid-area: 1 / 1 !important; }
+    html body.o_web_client > aside.dac_v6_shell {
+        grid-area: 1 / 1 !important;
+        z-index: 1050 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
     html body.o_web_client > .o_action_manager { grid-area: 2 / 1 !important; }
 
-    .dac_v6_navigation_grid { display: block; min-width: 0; }
-    .dac_v6_app_rail { display: flex; overflow-x: auto; }
+    html body.o_web_client > aside.dac_v6_shell > .o_main_navbar {
+        position: relative !important;
+        display: flex !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 68px !important;
+        max-height: none !important;
+        padding: 8px 12px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        overflow: visible !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_brand {
+        display: flex !important;
+        width: auto !important;
+        min-height: 0 !important;
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: center !important;
+    }
+
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_brandcopy,
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_brandmark,
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_tools,
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_role_bar,
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_navigation_grid {
+        display: none !important;
+    }
+
+    html body.o_web_client > aside.dac_v6_shell .dac_v6_collapse_top {
+        display: grid !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+        border: 1px solid #e1e7ef !important;
+        border-radius: 9px !important;
+        background: #ffffff !important;
+        color: #475569 !important;
+        font-size: 20px;
+    }
+
+    html body.o_web_client > aside.dac_v6_shell .o_menu_systray {
+        display: flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 0 0 auto !important;
+        padding: 0 !important;
+        align-items: center !important;
+        gap: 4px;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell > .o_main_navbar {
+        position: fixed !important;
+        z-index: 1051 !important;
+        inset: 0 auto 0 0 !important;
+        display: flex !important;
+        width: 322px !important;
+        max-width: 86vw !important;
+        min-width: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: none !important;
+        padding: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border: 1px solid #292c33 !important;
+        border-radius: 0 12px 12px 0 !important;
+        background: #14161b !important;
+        box-shadow: 12px 0 32px rgba(0, 0, 0, .32) !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_brand {
+        width: 100% !important;
+        min-height: 78px !important;
+        flex: 0 0 auto !important;
+        padding: 18px 12px 14px !important;
+        gap: 10px !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_brandmark {
+        display: grid !important;
+        width: 57px !important;
+        height: 42px !important;
+        flex: 0 0 57px !important;
+        padding: 2px !important;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #ffffff;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_brandmark img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_brandcopy {
+        display: flex !important;
+        min-width: 0;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        line-height: 1.05;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_brandcopy strong {
+        display: block;
+        color: #f3f4f6;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_brandcopy small {
+        display: block;
+        margin-top: 5px;
+        color: #9ba6b7;
+        font-size: 13px;
+        letter-spacing: .3px;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_collapse_top {
+        flex: 0 0 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-color: #394150 !important;
+        background: #262d39 !important;
+        color: #f3f4f6 !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools {
+        box-sizing: border-box !important;
+        display: grid !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+        padding: 0 12px 12px !important;
+        grid-template-columns: minmax(0, 1fr) repeat(3, 34px) !important;
+        gap: 5px !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_search {
+        box-sizing: border-box !important;
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 36px !important;
+        padding: 0 8px !important;
+        gap: 6px !important;
+        justify-self: stretch !important;
+        align-items: center !important;
+        border: 1px solid #394150 !important;
+        border-radius: 11px !important;
+        background: #262d39 !important;
+        color: #b0bacb !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_search input {
+        display: block !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        border: 0 !important;
+        outline: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #b0bacb !important;
+        color-scheme: dark;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_search .key-search {
+        flex: 0 0 auto !important;
+        padding: 2px 5px !important;
+        border: 1px solid #495261 !important;
+        border-radius: 6px !important;
+        background: #1c212b !important;
+        color: #acb7c8 !important;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_search > .fa-search {
+        color: #f8fafc !important;
+        font-size: 18px !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools .dac_v6_tool_button {
+        box-sizing: border-box !important;
+        display: grid !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 36px !important;
+        min-height: 34px !important;
+        flex: 0 0 34px !important;
+        padding: 0 !important;
+        border: 1px solid #394150 !important;
+        border-radius: 9px !important;
+        background: #262d39 !important;
+        box-shadow: none !important;
+        color: #bec7d4 !important;
+        place-items: center !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools .dac_v6_tool_button:first-of-type {
+        border: 1px solid #394150 !important;
+        background: #262d39 !important;
+        color: #bec7d4 !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_navigation_grid {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        flex: 1 1 auto !important;
+        flex-direction: row !important;
+        overflow: hidden !important;
+        border: 1px solid #292c33 !important;
+        border-radius: 12px !important;
+        background: #1a1c22 !important;
+        box-shadow: none !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_app_rail {
+        display: flex !important;
+        width: 60px !important;
+        min-width: 0 !important;
+        max-width: 60px !important;
+        min-height: 0 !important;
+        padding: 10px 0 !important;
+        flex: 0 0 60px !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        border-right: 1px solid #30333b !important;
+        background: #121419 !important;
+        scrollbar-width: none;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_app_button {
+        position: relative;
+        display: flex;
+        width: 100%;
+        min-height: 58px;
+        padding: 4px 0;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 4px;
+        border: 0;
+        border-radius: 2px;
+        background: transparent;
+        color: #9aa6b8;
+        cursor: pointer;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_app_button.is-active {
+        background: #3a3218;
+        color: #ffc20e;
+        font-weight: 700;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_app_icon {
+        display: grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        font-size: 22px;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_app_name {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        color: inherit;
+        font-size: 10px;
+        line-height: 1.3;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_section_panel {
+        display: block !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 15px 11px 18px !important;
+        flex: 1 1 auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        scrollbar-width: none;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_heading {
+        padding: 8px 6px 10px;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_heading strong {
+        display: block;
+        overflow: hidden;
+        color: #ffffff;
+        font-size: 16px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_list {
+        display: flex;
+        flex-direction: column;
+        margin: 3px 0 10px;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_item,
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_group_toggle {
+        display: flex;
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 8px;
+        align-items: center;
+        gap: 9px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #bbc5d3;
+        font-size: 14px;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_item.is-active {
+        background: #3a3218;
+        color: #ffc20e;
+        font-weight: 700;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_icon {
+        display: inline-grid;
+        width: 18px;
+        flex: 0 0 18px;
+        place-items: center;
+        font-size: 14px;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_title {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        flex: 1 1 auto;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray {
+        box-sizing: border-box !important;
+        display: flex !important;
+        width: 100% !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        margin: auto 0 0 !important;
+        padding: 12px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+        border-top: 1px solid #303641 !important;
+        background: #14161b !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray > * {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray > [data-index] {
+        display: none !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray > *:not([data-index]):not(.o_dac_attendance_systray):not(:has(.o_dac_attendance_systray)):not(:has(button.o_mobile_menu_toggle)) {
+        display: none !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray > .o_dac_attendance_systray {
+        display: flex !important;
+        width: 100% !important;
+        visibility: visible !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray > *:has(.fa-comments),
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray > *:has(.fa-clock-o),
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray .o-mail-DiscussSystray-class,
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray button:has(.fa-comments),
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray button:has(.fa-clock-o),
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray .o_switch_company_menu {
+        display: none !important;
+    }
+
+    // The desktop shell hides Odoo's user-menu root. Re-enable the systray
+    // item that owns the burger/avatar so the responsive drawer keeps the
+    // full account row beneath the attendance card.
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray > *:has(button.o_mobile_menu_toggle),
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .o_menu_systray .o_user_menu:has(button.o_mobile_menu_toggle) {
+        display: flex !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: center !important;
+        overflow: visible !important;
+        visibility: visible !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray div.d-flex:has(> button.o_mobile_menu_toggle) {
+        display: flex !important;
+        box-sizing: border-box !important;
+        width: calc(100% - 10px) !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        margin: 0 0 0 10px !important;
+        padding: 0 !important;
+        align-items: center !important;
+        gap: 9px !important;
+        overflow: visible !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray button.o_mobile_menu_toggle {
+        display: block !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
+        background: transparent !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_menu_systray button.o_mobile_menu_toggle > .o_image_24_cover {
+        display: block !important;
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 50% !important;
+        object-fit: cover;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_user_identity {
+        display: flex !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        line-height: 1.15 !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_user_identity strong,
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_user_identity small {
+        display: block !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_user_identity strong {
+        color: #edf0f5;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_user_identity small {
+        margin-top: 4px;
+        color: #9ba6b7;
+        font-size: 12px;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open::after {
+        position: fixed;
+        z-index: 1049;
+        inset: 0;
+        background: rgba(0, 0, 0, .42);
+        content: "";
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .o_action_manager {
+        position: relative !important;
+        z-index: 1048 !important;
+    }
+
+    .dac_v6_app_rail { display: flex; }
     .dac_v6_app_button { flex: 0 0 auto; }
-    .dac_v6_section_panel { display: none; }
-    .dac_v6_tools, .dac_v6_role_bar { display: none;}
-    .sidebar-collapse {display: none; }
+    .sidebar-collapse { display: none; }
 }

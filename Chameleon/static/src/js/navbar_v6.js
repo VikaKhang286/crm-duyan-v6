@@ -123,6 +123,9 @@ patch(NavBar.prototype, {
             userSelectedMenu: false,
             collapsed: document.body.classList.contains("dac-v6-sidebar-collapsed"),
         });
+        this.dacMobileSidebarState = useState({
+            open: document.body.classList.contains("dac-v6-mobile-sidebar-open"),
+        });
         this.dacRole = null;
         this.dacAttendanceAdmin = Boolean(user.isAdmin || user.isSystem);
         this._dacAttendanceRedirecting = false;
@@ -569,6 +572,14 @@ patch(NavBar.prototype, {
     },
 
     toggleDacSidebar() {
+        if (window.matchMedia("(max-width: 991.98px)").matches) {
+            this.dacMobileSidebarState.open = !this.dacMobileSidebarState.open;
+            document.body.classList.toggle(
+                "dac-v6-mobile-sidebar-open",
+                this.dacMobileSidebarState.open
+            );
+            return;
+        }
         const isCollapsed = document.body.classList.toggle("dac-v6-sidebar-collapsed");
         this.dacSidebarState.collapsed = isCollapsed;
     },
