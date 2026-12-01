@@ -950,6 +950,10 @@
         gap: 5px !important;
     }
 
+    html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools.dac_v6_tools_design {
+        display: none !important;
+    }
+
     html body.o_web_client.dac-v6-mobile-sidebar-open > aside.dac_v6_shell .dac_v6_tools > * {
         min-width: 0 !important;
         max-width: 100% !important;
@@ -1119,6 +1123,62 @@
         font-size: 16px;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_navigation_grid_design .dac_v6_section_panel {
+        width: 100% !important;
+        padding: 15px 11px 18px !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace {
+        display: flex !important;
+        width: 100% !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace_label {
+        margin: 0 0 8px !important;
+        padding: 6px 8px 0 !important;
+        color: #8f9bad !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace_item {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 11px 12px !important;
+        align-items: center !important;
+        gap: 10px !important;
+        border: 0 !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        color: #d5dbe5 !important;
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        text-align: left !important;
+        box-shadow: none !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace_item .fa {
+        width: 24px !important;
+        color: #cbd3e0 !important;
+        font-size: 20px !important;
+        text-align: center !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace_item.is-active {
+        background: #493d08 !important;
+        color: #ffc20e !important;
+        font-weight: 700 !important;
+    }
+
+    html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_design_workspace_item.is-active .fa {
+        color: #ffc20e !important;
     }
 
     html body.o_web_client.dac-v6-mobile-sidebar-open .dac_v6_section_list {
