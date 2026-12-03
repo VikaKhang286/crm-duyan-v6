@@ -177,38 +177,6 @@ class DataExportController(http.Controller):
                 status=500
             )
 
-    @http.route('/dac_erp/api/debug/simple', type='http', auth='public', csrf=False, methods=['GET'])
-    def debug_simple(self, **kwargs):
-        """Debug endpoint đơn giản"""
-        auth_error = self._check_export_api_key()
-        if auth_error:
-            return auth_error
-        try:
-            partners = request.env['res.partner'].sudo().search([('is_company', '=', False)], limit=1)
-            if partners:
-                partner = partners[0]
-                orders = request.env['sale.order'].sudo().search([('partner_id', '=', partner.id)])
-                result = {
-                    'partner_id': partner.id,
-                    'partner_name': partner.name,
-                    'orders_count': len(orders),
-                    'orders_data': [{'id': o.id, 'name': o.name} for o in orders[:2]]
-                }
-            else:
-                result = {'error': 'No partners found'}
-            
-            return http.Response(
-                json.dumps(result, ensure_ascii=False, default=str),
-                content_type='application/json',
-                status=200
-            )
-        except Exception as e:
-            return http.Response(
-                json.dumps({'error': str(e)}),
-                content_type='application/json',
-                status=500
-            )
-
     @http.route('/dac_erp/api/export/customers', type='http', auth='public', csrf=False, methods=['GET', 'POST'])
     def export_customers_data(self, **kwargs):
         """API endpoint để get dữ liệu khách hàng với filter và limit mặc định"""
@@ -1863,69 +1831,8 @@ class DataExportController(http.Controller):
     
 
     # --- /UPDATE CONVERSATION STATUS -------------------------------------------
-    
-    @http.route('/dac_erp/api/debug/link_order_conversation', type='http', auth='public', csrf=False, methods=['GET', 'POST'])
-    def debug_link_order_conversation(self, order_id=None, conversation_id=None, **kwargs):
-        """Debug API để link order với conversation"""
-        auth_error = self._check_export_api_key()
-        if auth_error:
-            return auth_error
-        try:
-            if not order_id or not conversation_id:
-                return http.Response(
-                    json.dumps({'error': 'Cần truyền order_id và conversation_id'}),
-                    content_type='application/json',
-                    status=400
-                )
-            
-            order = request.env['sale.order'].sudo().browse(int(order_id))
-            conversation = request.env['page.fm.conversation'].sudo().browse(int(conversation_id))
-            
-            if not order.exists():
-                return http.Response(
-                    json.dumps({'error': f'Không tìm thấy order ID {order_id}'}),
-                    content_type='application/json',
-                    status=404
-                )
-                
-            if not conversation.exists():
-                return http.Response(
-                    json.dumps({'error': f'Không tìm thấy conversation ID {conversation_id}'}),
-                    content_type='application/json',
-                    status=404
-                )
-            
-            # Link conversation
-            order.conversation_id = conversation.id
-            
-            result = {
-                'success': True,
-                'order': {
-                    'id': order.id,
-                    'name': order.name,
-                    'partner': order.partner_id.name,
-                },
-                'conversation': {
-                    'id': conversation.id,
-                    'pancake_id': conversation.conversation_fm_id,
-                    'partner': conversation.partner_id.name if conversation.partner_id else None,
-                },
-                'linked': True
-            }
-            
-            return http.Response(
-                json.dumps(result, ensure_ascii=False),
-                content_type='application/json',
-                status=200
-            )
-            
-        except Exception as e:
-            _logger.error(f"Error in debug_link_order_conversation: {str(e)}", exc_info=True)
-            return http.Response(
-                json.dumps({'error': str(e)}),
-                content_type='application/json',
-                status=500
-            )
+
+
 class DacConversationApi(http.Controller):
 
     @http.route('/dac_erp/api/conversation/update_status', type='json', auth='public', methods=['POST'], csrf=False)
