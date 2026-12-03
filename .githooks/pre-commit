@@ -1,0 +1,6 @@
+#!/bin/sh
+# Chặn commit khi hai cây addon (gốc và addons/) lệch nhau. Xem scripts/check_addon_sync.py.
+# Bật một lần cho mỗi bản clone:  git config core.hooksPath .githooks
+# Bỏ qua có chủ ý:               git commit --no-verify   (hoặc SKIP_ADDON_SYNC=1)
+root="$(git rev-parse --show-toplevel)" || exit 0
+exec python3 -I "$root/scripts/check_addon_sync.py" --staged
