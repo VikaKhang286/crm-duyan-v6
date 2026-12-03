@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/check_addon_sync.py\" --claude-hook",
+            "timeout": 30,
+            "statusMessage": "Kiểm tra hai cây addon (gốc và addons/)..."
+          }
+        ]
+      }
+    ]
+  }
+}

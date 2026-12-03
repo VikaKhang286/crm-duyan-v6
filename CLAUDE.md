@@ -22,6 +22,7 @@ Google Sheet và OpenClaw AI agent. **17 addon** (lõi: `dac_erp`).
 | Zalo: kiến trúc, production, kiểm thử, ý tưởng thông báo | [`docs/ZALO_ASSISTANT.md`](docs/ZALO_ASSISTANT.md) · [`ZALO_PRODUCTION_2026-11-02.md`](docs/ZALO_PRODUCTION_2026-11-02.md) · [`ZALO_VALIDATION.md`](docs/ZALO_VALIDATION.md) · [`ZALO_NOTIFICATION_IDEAS.md`](docs/ZALO_NOTIFICATION_IDEAS.md) |
 | API MCP v1 (OpenClaw) | [`docs/skills/dac-erp/SKILL.md`](docs/skills/dac-erp/SKILL.md) · [`references/mcp-api-v1.md`](docs/skills/dac-erp/references/mcp-api-v1.md) |
 | Báo cáo hệ thống tag AI v2 | [`docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md`](docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md) |
+| Nâng cấp module + chạy test (skill `odoo-test`; bảng module phụ thuộc cần test) | [`.claude/skills/odoo-test/SKILL.md`](.claude/skills/odoo-test/SKILL.md) |
 | Làm việc trong addon nhạy cảm | CLAUDE.md trong thư mục addon: `addons/dac_erp/`, `addons/CRM_DAC/`, `addons/dac_openclaw/`, `addons/sale_ai_invoice_reader/` |
 | Tích hợp Meta / Pancake connector | README trong `addons/dac_meta_conversion/` và `addons/dac_pancake_connector/` |
 
@@ -36,6 +37,9 @@ Mỗi addon tồn tại ở **gốc repo** (`dac_erp/`) và **`addons/dac_erp/`*
 ```bash
 diff -qr -x __pycache__ -x '*.pyc' dac_erp addons/dac_erp   # lặp lại cho từng addon đã sửa
 ```
+Script kiểm tra: `python3 -I scripts/check_addon_sync.py` (thêm `--staged` để so nội dung đã `git add`).
+Tự động chặn commit khi lệch: bật git hook một lần cho mỗi bản clone bằng `git config core.hooksPath .githooks`;
+hook của Claude Code (`.claude/settings.json`) cũng chặn lệnh `git commit` do Claude chạy. Bỏ qua có chủ ý: `git commit --no-verify`.
 Chi tiết: [`docs/PARALLEL_DEVELOPMENT.md`](docs/PARALLEL_DEVELOPMENT.md).
 
 ---

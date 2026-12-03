@@ -38,6 +38,15 @@ git diff --check
 git status --short
 ```
 
+Script `scripts/check_addon_sync.py` thực hiện đúng phép so sánh trên cho mọi addon cùng lúc. Bật git hook để
+nó chạy trước mỗi commit (một lần cho mỗi bản clone):
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Hook chặn commit khi hai cây lệch; bỏ qua có chủ ý bằng `git commit --no-verify`.
+
 Phân công theo tính năng/module. Với `sale.order`, workflow, thanh toán,
 phân quyền, manifest hoặc form đơn hàng dùng chung, cần thống nhất file và
 contract thay đổi. Khi thay API/model, báo rõ field, method và tác động tới
