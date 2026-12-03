@@ -727,7 +727,7 @@ patch(NavBar.prototype, {
         if (name.includes("lịch")) return "fa-calendar";
         if (name.includes("báo cáo") || name.includes("dashboard")) return "fa-bar-chart";
         if (name.includes("công nợ") || name.includes("thanh toán")) return "fa-credit-card";
-        if (name.includes("cấu hình") || name.includes("quản trị")) return "fa-cog";
+        if (name.includes("cấu hình") || name.includes("quản trị") || name.includes("loại nhân viên") || name.includes("ngày nghỉ lễ")) return "fa-cog";
         return "fa-bookmark-o";
     },
 
