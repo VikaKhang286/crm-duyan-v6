@@ -7,7 +7,7 @@ Google Sheet và OpenClaw AI agent. **17 addon** (lõi: `dac_erp`).
 
 > **Trạng thái tài liệu (cập nhật 2026-12-03).** Bản trước của file này trỏ tới 41 tài liệu không có trong repo
 > (`docs/ARCHITECTURE.md`, `docs/DANGER_ZONES.md`, `docs/MODULE_REGISTRY.md`, toàn bộ `.claude/rules|skills|agents`, ...).
-> Các link đó đã được gỡ. Nếu tìm lại được các file này ở máy khác, đưa vào `docs/` rồi thêm vào bảng dưới.
+> Các link đó đã được gỡ. `.claude/rules/` và `.claude/agents/` đã được khôi phục từ máy chủ production (2026-12-03, kèm khối "Đối chiếu" ghi chỗ đã lỗi thời); các tài liệu `docs/` còn lại vẫn thiếu.
 > **Bắt đầu từ [`docs/HANDOVER.md`](docs/HANDOVER.md).**
 
 ---
@@ -23,6 +23,8 @@ Google Sheet và OpenClaw AI agent. **17 addon** (lõi: `dac_erp`).
 | API MCP v1 (OpenClaw) | [`docs/skills/dac-erp/SKILL.md`](docs/skills/dac-erp/SKILL.md) · [`references/mcp-api-v1.md`](docs/skills/dac-erp/references/mcp-api-v1.md) |
 | Báo cáo hệ thống tag AI v2 | [`docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md`](docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md) |
 | Nâng cấp module + chạy test (skill `odoo-test`; bảng module phụ thuộc cần test) | [`.claude/skills/odoo-test/SKILL.md`](.claude/skills/odoo-test/SKILL.md) |
+| Quy ước viết code (model/ORM, view XML, security/ACL, tích hợp, test). **Đọc khối "Đối chiếu" đầu mỗi file**: một số ví dụ đã sai với Odoo 18 hoặc với code hiện tại | [`.claude/rules/`](.claude/rules/) (`models.md`, `views.md`, `security.md`, `integrations.md`, `tests.md`) |
+| Kiểm tra tác động trước khi sửa "Danger Zones" | [`.claude/agents/regression-checker.md`](.claude/agents/regression-checker.md) |
 | Làm việc trong addon nhạy cảm | CLAUDE.md trong thư mục addon: `addons/dac_erp/`, `addons/CRM_DAC/`, `addons/dac_openclaw/`, `addons/sale_ai_invoice_reader/` |
 | Tích hợp Meta / Pancake connector | README trong `addons/dac_meta_conversion/` và `addons/dac_pancake_connector/` |
 
@@ -93,7 +95,7 @@ docker compose logs -f web
 
 **Trước khi sửa các điểm trong bảng "Danger Zones" bên dưới**
 → Chạy test của các module bị ảnh hưởng (cột "Test bắt buộc") trên database thử nghiệm riêng, trước và sau khi sửa.
-→ (Công cụ `regression-checker` và các skill `odoo-*` mà bản trước nhắc tới không có trong repo.)
+→ Quy trình kiểm tra tác động: [`.claude/agents/regression-checker.md`](.claude/agents/regression-checker.md). Các skill `odoo-*` khác mà bản trước nhắc tới (ví dụ `odoo-extend-model`) vẫn không có trong repo; chỉ có `odoo-test`.
 
 ---
 

@@ -25,6 +25,8 @@ Thumbs.db
 .claude/*
 !.claude/settings.json
 !.claude/skills/
+!.claude/rules/
+!.claude/agents/
 .commandcode/
 
 # Secrets

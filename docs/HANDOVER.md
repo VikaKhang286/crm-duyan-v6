@@ -293,7 +293,7 @@ Trích từ `CLAUDE.md` (phần này vẫn hợp lý, nhưng xem mục 9 về đ
 
 | Tài liệu | Tình trạng |
 |---|---|
-| `CLAUDE.md` | **[đã sửa trên nhánh]** Bản trên `main` **đã lỗi thời.** Nói có 9 addon (thực tế 17). Tham chiếu **11 file `docs/` không tồn tại** (`MODULE_REGISTRY`, `ARCHITECTURE`, `DANGER_ZONES`, `OPEN_QUESTIONS`, `GOALS`, `WARNINGS`, `SPRINT_BACKLOG`, `VIBECODE_GUIDE`, `MCP_V2_API`, `OPENCLAW_MCP_API_QUICKREF`, `DAC_ERP_CURRENT_API_REFERENCE`; không từng có trong lịch sử git). Tham chiếu thư mục `.claude/` (rules, skills, agents) nằm trong `.gitignore` nên không có trong repo. Tổng cộng **41 link, không link nào dẫn tới file tồn tại**. Trên nhánh: đã thay bằng bảng trỏ vào tài liệu thật, sửa lệnh Docker, sửa số dòng. Các CLAUDE.md cấp addon chưa rà soát |
+| `CLAUDE.md` | **[đã sửa trên nhánh]** Bản trên `main` **đã lỗi thời.** Nói có 9 addon (thực tế 17). Tham chiếu **11 file `docs/` không tồn tại** (`MODULE_REGISTRY`, `ARCHITECTURE`, `DANGER_ZONES`, `OPEN_QUESTIONS`, `GOALS`, `WARNINGS`, `SPRINT_BACKLOG`, `VIBECODE_GUIDE`, `MCP_V2_API`, `OPENCLAW_MCP_API_QUICKREF`, `DAC_ERP_CURRENT_API_REFERENCE`; không từng có trong lịch sử git). Tham chiếu thư mục `.claude/` (rules, skills, agents) nằm trong `.gitignore` nên không có trong repo (**sau đó tìm thấy bản cũ trên máy chủ production và khôi phục `rules/` + `agents/` trên nhánh**; `skills/deploy.md` cũ mô tả máy chủ khác nên không khôi phục). Tổng cộng **41 link, không link nào dẫn tới file tồn tại**. Trên nhánh: đã thay bằng bảng trỏ vào tài liệu thật, sửa lệnh Docker, sửa số dòng. Các CLAUDE.md cấp addon chưa rà soát |
 | Số dòng "Danger Zones" trong `CLAUDE.md` trên `main` | **Đã lệch.** Bảng dưới là vị trí hiện tại, đã kiểm tra; nhánh đã cập nhật bảng trong `CLAUDE.md` |
 | `addons/README.md` | Cũ: chỉ mô tả 5 module |
 | `docs/PARALLEL_DEVELOPMENT.md`, `PRODUCTION_BASELINE_2026-11-02.md` | **Đáng tin**, cụ thể và nhất quán với code |
@@ -332,7 +332,7 @@ Nguồn ý nghĩa: `CLAUDE.md`. Số dòng: đã kiểm tra lại trong code. S�
 **Cần xin (không có trong git):**
 - [ ] `config/odoo.conf` thật (bỏ secret) hoặc cấu hình tối thiểu đang dùng
 - [ ] Bản backup database đã ẩn dữ liệu khách để chạy thử
-- [ ] Thư mục `.claude/` (rules/skills/agents) và 11 file `docs/` mà `CLAUDE.md` nhắc, nếu từng tồn tại ở máy khác
+- [x] ~~Thư mục `.claude/` (rules/skills/agents)~~ — tìm thấy bản trên máy chủ production, đã khôi phục rules + agent (2026-12-03). Còn thiếu: 11 file `docs/` mà `CLAUDE.md` nhắc (máy chủ còn `KNOWLEDGE.md`, `PLANNING.md`, `TASK.md` và thư mục `docs/` ở `/srv/odoo-deploy/addons/`, chưa tải về)
 - [ ] Danh sách **giá trị ICP cần có** (tên khóa, không cần giá trị): `dac_erp.export_api_key`, khóa MCP đọc/ghi, `dac_erp.pancake_webhook_secret`, `dac_erp.pancake_auth_mode`, token pages.fm, cấu hình AI (`dac_ai_core`)
 
 **Cần xác nhận:**
