@@ -24,7 +24,7 @@
         <div class="o_dac_mini_calendar_weekdays">
             <span>T2</span><span>T3</span><span>T4</span>
             <span>T5</span><span>T6</span>
-            <span class="o_dac_weekend">T7</span><span class="o_dac_weekend">CN</span>
+            <span>T7</span><span class="o_dac_weekend">CN</span>
         </div>
         <div class="o_dac_mini_calendar_grid">
             <!-- Empty cells before month start -->
@@ -33,7 +33,7 @@
             </t>
             <!-- Day cells -->
             <t t-foreach="props.days" t-as="day" t-key="day.date">
-                <span t-attf-class="o_dac_cal_day o_dac_cal_day--{{ day.status }}"
+                <span t-attf-class="o_dac_cal_day  {{ day.weekday >= 6 ? 'o_dac_cal_day--weekend' : 'o_dac_cal_day--' + day.status }}"
                       t-att-title="dayTooltip(day)">
                     <t t-esc="day.day"/>
                 </span>
