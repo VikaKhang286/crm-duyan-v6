@@ -1,117 +1,71 @@
-# CLAUDE.md — Odoo Antigravity
+# CLAUDE.md — Odoo Antigravity (DAC ERP/CRM)
 
 ## Dự án là gì
-Custom Odoo **18.0** ERP cho công ty in/thiết kế DAC. Quản lý đơn hàng, workflow đa-vai-trò
-(sale → design → production → delivery), hóa đơn/thanh toán, tích hợp Pancake CRM + Page.fm
-messaging + OpenClaw AI agent. **9 addon** (lõi: `dac_erp`).
+Custom Odoo **18.0** ERP/CRM cho công ty in/thiết kế DAC. Quản lý đơn hàng, workflow đa-vai-trò
+(sale → design → production → delivery), hóa đơn/thanh toán, tích hợp Pancake/pages.fm, Zalo, Meta,
+Google Sheet và OpenClaw AI agent. **17 addon** (lõi: `dac_erp`).
 
-> **Trước khi bắt đầu bất kỳ tác vụ nào:** đọc bảng "Đi đâu tìm gì" bên dưới rồi load đúng tài liệu.
+> **Trạng thái tài liệu (cập nhật 2026-12-03).** Bản trước của file này trỏ tới 41 tài liệu không có trong repo
+> (`docs/ARCHITECTURE.md`, `docs/DANGER_ZONES.md`, `docs/MODULE_REGISTRY.md`, toàn bộ `.claude/rules|skills|agents`, ...).
+> Các link đó đã được gỡ. `.claude/rules/` và `.claude/agents/` đã được khôi phục từ máy chủ production (2026-12-03, kèm khối "Đối chiếu" ghi chỗ đã lỗi thời); các tài liệu `docs/` còn lại vẫn thiếu.
+> **Bắt đầu từ [`docs/HANDOVER.md`](docs/HANDOVER.md).**
 
 ---
 
-## Đi đâu tìm gì
+## Đi đâu tìm gì (chỉ gồm tài liệu hiện có trong repo)
 
 | Câu hỏi | File |
 |---|---|
-| Addon này làm gì? Phụ thuộc ai? | [`docs/MODULE_REGISTRY.md`](docs/MODULE_REGISTRY.md) |
-| Luồng nghiệp vụ đi qua những file nào? | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| **Điểm dễ vỡ — ĐỌC TRƯỚC KHI SỬA** | [`docs/DANGER_ZONES.md`](docs/DANGER_ZONES.md) |
-| Chỗ bất thường / nghi nợ kỹ thuật | [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) |
-| Quy ước model/field/ORM | [`.claude/rules/models.md`](.claude/rules/models.md) |
-| Quy ước view/XML | [`.claude/rules/views.md`](.claude/rules/views.md) |
-| Quy ước security/ACL/record rule | [`.claude/rules/security.md`](.claude/rules/security.md) |
-| Quy ước tích hợp Pancake/Page.fm | [`.claude/rules/integrations.md`](.claude/rules/integrations.md) |
-| Quy ước test | [`.claude/rules/tests.md`](.claude/rules/tests.md) |
-| Làm việc trong addon nhạy cảm | CLAUDE.md trong thư mục addon đó |
-| **Mục tiêu + OKR dự án** | [`docs/GOALS.md`](docs/GOALS.md) |
-| **Cảnh báo critical + accepted risks** | [`docs/WARNINGS.md`](docs/WARNINGS.md) |
-| **Việc cần làm theo sprint** | [`docs/SPRINT_BACKLOG.md`](docs/SPRINT_BACKLOG.md) |
-| Cách vibecode hiệu quả | [`docs/VIBECODE_GUIDE.md`](docs/VIBECODE_GUIDE.md) |
+| Tổng quan, bản đồ module, phụ thuộc, route, cron, rủi ro | [`docs/HANDOVER.md`](docs/HANDOVER.md) |
+| Quy trình làm việc song song, **quy ước hai bản addon**, cách triển khai | [`docs/PARALLEL_DEVELOPMENT.md`](docs/PARALLEL_DEVELOPMENT.md) |
+| Production đang chạy đúng mã nào (mốc 2026-11-02) | [`docs/PRODUCTION_BASELINE_2026-11-02.md`](docs/PRODUCTION_BASELINE_2026-11-02.md) |
+| Zalo: kiến trúc, production, kiểm thử, ý tưởng thông báo | [`docs/ZALO_ASSISTANT.md`](docs/ZALO_ASSISTANT.md) · [`ZALO_PRODUCTION_2026-11-02.md`](docs/ZALO_PRODUCTION_2026-11-02.md) · [`ZALO_VALIDATION.md`](docs/ZALO_VALIDATION.md) · [`ZALO_NOTIFICATION_IDEAS.md`](docs/ZALO_NOTIFICATION_IDEAS.md) |
+| API MCP v1 (OpenClaw) | [`docs/skills/dac-erp/SKILL.md`](docs/skills/dac-erp/SKILL.md) · [`references/mcp-api-v1.md`](docs/skills/dac-erp/references/mcp-api-v1.md) |
+| Báo cáo hệ thống tag AI v2 | [`docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md`](docs/reports/ai-tag-system-v2-openclaw-integration-report-2026-06-09.md) |
+| Nâng cấp module + chạy test (skill `odoo-test`; bảng module phụ thuộc cần test) | [`.claude/skills/odoo-test/SKILL.md`](.claude/skills/odoo-test/SKILL.md) |
+| Quy ước viết code (model/ORM, view XML, security/ACL, tích hợp, test). **Đọc khối "Đối chiếu" đầu mỗi file**: một số ví dụ đã sai với Odoo 18 hoặc với code hiện tại | [`.claude/rules/`](.claude/rules/) (`models.md`, `views.md`, `security.md`, `integrations.md`, `tests.md`) |
+| Kiểm tra tác động trước khi sửa "Danger Zones" | [`.claude/agents/regression-checker.md`](.claude/agents/regression-checker.md) |
+| Làm việc trong addon nhạy cảm | CLAUDE.md trong thư mục addon: `addons/dac_erp/`, `addons/CRM_DAC/`, `addons/dac_openclaw/`, `addons/sale_ai_invoice_reader/` |
+| Tích hợp Meta / Pancake connector | README trong `addons/dac_meta_conversion/` và `addons/dac_pancake_connector/` |
+
+> Các file CLAUDE.md cấp addon ở trên **chưa được rà soát** trong đợt cập nhật này; chúng có thể còn link và số dòng cũ.
 
 ---
 
-## Thư viện tài liệu
+## Cấu trúc repo: hai bản addon
 
-> 4 anchor docs ở trên (MODULE_REGISTRY, ARCHITECTURE, DANGER_ZONES, OPEN_QUESTIONS) là **nguồn
-> sự thật chính** — xác minh từ file thật, kèm path:line. Các docs dưới đây bổ trợ theo ngữ cảnh.
-
-### B — API Reference (nạp khi sửa controller / route / tích hợp)
-| File | Nội dung |
-|---|---|
-| [`docs/DAC_ERP_CURRENT_API_REFERENCE.md`](docs/DAC_ERP_CURRENT_API_REFERENCE.md) | Toàn bộ Odoo HTTP routes (as of 2026-04-30) |
-| [`docs/MCP_V2_API.md`](docs/MCP_V2_API.md) | MCP v2 API chi tiết |
-| [`docs/OPENCLAW_MCP_API_QUICKREF.md`](docs/OPENCLAW_MCP_API_QUICKREF.md) | **Bắt đầu ở đây** — index 50+ endpoint + dòng trong full spec |
-| [`docs/OPENCLAW_MCP_API_REFERENCE.md`](docs/OPENCLAW_MCP_API_REFERENCE.md) | OpenClaw MCP full spec (**⚠ 3900 dòng** — dùng quickref để đọc đúng đoạn) |
-| [`docs/OPENCLAW_TASK_API.md`](docs/OPENCLAW_TASK_API.md) | Task API — **nguồn sự thật** cho task endpoints (có `remind_at`, idempotency) |
-| [`docs/OPENCLAW_MCP_TASK_API_SPEC.md`](docs/OPENCLAW_MCP_TASK_API_SPEC.md) | Task design spec — xem khi cần webhook events, cron job names, model references |
-| [`docs/OPENCLAW_MCP_MESSAGE_API_SPEC.md`](docs/OPENCLAW_MCP_MESSAGE_API_SPEC.md) | Message endpoint spec |
-| [`docs/PANCAKE_TOKEN_FLOW.md`](docs/PANCAKE_TOKEN_FLOW.md) | Pancake auth / token flow |
-| [`docs/MESSENGER_API_REFERENCE.md`](docs/MESSENGER_API_REFERENCE.md) | Facebook Messenger Platform API (Graph v25.0) — Send/Webhook/Conversations/Templates |
-
-### C — Ops / Deploy (nạp khi deploy hoặc kiểm tra staging)
-| File | Nội dung |
-|---|---|
-| [`docs/OPENCLAW_MCP_PRODUCTION_RUNBOOK.md`](docs/OPENCLAW_MCP_PRODUCTION_RUNBOOK.md) | Production runbook |
-| [`docs/OPENCLAW_MCP_STAGING_SMOKE_TEST_CHECKLIST.md`](docs/OPENCLAW_MCP_STAGING_SMOKE_TEST_CHECKLIST.md) | Smoke test checklist |
-| [`docs/OPENCLAW_MCP_TOOL_CATALOG.md`](docs/OPENCLAW_MCP_TOOL_CATALOG.md) | Danh sách MCP tools |
-
-### G — AI & DevOps (nạp khi deploy hoặc xem xét AI tooling)
-| File | Nội dung |
-|---|---|
-| [`docs/ai/AI_TOOLING_RECOMMENDATION.md`](docs/ai/AI_TOOLING_RECOMMENDATION.md) | Đánh giá 14 AI tool, lộ trình P0→P3, combo khuyến nghị |
-| [`docs/VIBECODE_GUIDE.md`](docs/VIBECODE_GUIDE.md) | Session start/end, skills, git workflow, ripgrep patterns |
-| [`.claude/skills/deploy.md`](.claude/skills/deploy.md) | **Dùng `/deploy`** — workflow subtree push → backup → upgrade production |
-
-### D — Design / Chiến lược (đọc khi lên kế hoạch tính năng mới)
-| File | Nội dung |
-|---|---|
-| [`docs/OPENCLAW_MCP_AGENT_POLICY.md`](docs/OPENCLAW_MCP_AGENT_POLICY.md) | Chính sách OpenClaw agent |
-| [`docs/OPENCLAW_MCP_MESSAGE_AGENT_PLAYBOOK.md`](docs/OPENCLAW_MCP_MESSAGE_AGENT_PLAYBOOK.md) | Playbook gửi tin nhắn |
-| [`docs/openclaw_integration_workflow.md`](docs/openclaw_integration_workflow.md) | Luồng tích hợp OpenClaw |
-| [`docs/message_sync_simplification/04_pancake_api_usage_contract.md`](docs/message_sync_simplification/04_pancake_api_usage_contract.md) | Pancake API contract (verified) |
-| [`docs/message_sync_simplification/`](docs/message_sync_simplification/) | Chiến lược sync Pancake (4 file) |
-
-### E — Đánh giá / Rủi ro (bổ sung; cũ hơn anchor docs — xác minh lại trước khi tin)
-| Thư mục | Nội dung |
-|---|---|
-| [`docs/system_evaluation/`](docs/system_evaluation/) | Đánh giá toàn diện 2026-05-26; `10_risk_register_v2.md` hữu ích cho regression-checker |
-| [`docs/odoo_system_overview/`](docs/odoo_system_overview/) | System overview 15 files (có thể lạc hậu ở một số điểm) |
-
-### E.2 — Architectural Decision Records (đọc khi gặp pattern "lạ" có chủ đích)
-| Thư mục | Nội dung |
-|---|---|
-| [`docs/decisions/`](docs/decisions/) | ADR cho 4 quirk có chủ đích: Pancake auth off, MCP log read-only, no multi-company, sync flags |
-
-### F — Lịch sử / Audit (read-only, chỉ đọc khi truy vết lỗi cũ)
-| Thư mục | Nội dung |
-|---|---|
-| [`docs/0.1.0_pancake_pos_order_investigation/`](docs/0.1.0_pancake_pos_order_investigation/) | Audit Pancake POS order linkage |
-| [`docs/openclaw_mcp_phase_outputs/`](docs/openclaw_mcp_phase_outputs/) | Phase outputs khi xây MCP |
-| [`docs/audit_2-6.md`](docs/audit_2-6.md) | Audit MCP v2 — 8 fix từ commit ced0244 (null serialization, envelope contract, care queue) |
+Mỗi addon tồn tại ở **gốc repo** (`dac_erp/`) và **`addons/dac_erp/`**. Docker local mount `./addons`; production chạy bản ở gốc.
+**Mọi thay đổi phải áp dụng cho cả hai bản trong cùng một commit** (sửa `addons/` trước, chép sang gốc). Kiểm tra trước khi push:
+```bash
+diff -qr -x __pycache__ -x '*.pyc' dac_erp addons/dac_erp   # lặp lại cho từng addon đã sửa
+```
+Script kiểm tra: `python3 -I scripts/check_addon_sync.py` (thêm `--staged` để so nội dung đã `git add`).
+Tự động chặn commit khi lệch: bật git hook một lần cho mỗi bản clone bằng `git config core.hooksPath .githooks`;
+hook của Claude Code (`.claude/settings.json`) cũng chặn lệnh `git commit` do Claude chạy. Bỏ qua có chủ ý: `git commit --no-verify`.
+Chi tiết: [`docs/PARALLEL_DEVELOPMENT.md`](docs/PARALLEL_DEVELOPMENT.md).
 
 ---
 
 ## Dev Commands
 ```bash
-# Start / stop
+# Start / stop (cần config/odoo.conf — bị .gitignore, xem docs/HANDOVER.md §7)
 docker compose up -d
 docker compose down
 
-# Upgrade module (PHẢI chạy sau mọi thay đổi Python/XML/CSV)
-docker exec odoo-antigravity-web-1 odoo -d demodata -u MODULE --stop-after-init
+# Upgrade module (PHẢI chạy sau mọi thay đổi Python/XML/CSV). <DB> = tên database thử nghiệm của bạn
+docker compose exec web odoo -d <DB> -u MODULE --stop-after-init
 
 # Test toàn bộ module
-docker exec odoo-antigravity-web-1 odoo -d demodata --stop-after-init \
-  --test-enable --test-tags /MODULE
+docker compose exec web odoo -d <DB> --stop-after-init --test-enable --test-tags /MODULE
 
 # Test file cụ thể
-docker exec odoo-antigravity-web-1 odoo -d demodata --stop-after-init \
+docker compose exec web odoo -d <DB> --stop-after-init \
   --test-enable --test-tags /MODULE/tests/test_file_name
 
 # Tail logs
-docker logs -f odoo-antigravity-web-1
+docker compose logs -f web
 ```
-**Databases:** `demodata` (test) · `production_crm` (**KHÔNG BAO GIỜ sửa trực tiếp**).
+**Databases:** dùng database thử nghiệm riêng (máy cũ dùng tên `demodata`). `production_crm` là production — **KHÔNG BAO GIỜ sửa trực tiếp**.
 
 ---
 
@@ -139,9 +93,9 @@ docker logs -f odoo-antigravity-web-1
 - Cron: không raise — set `state='failed'` + error_message.
 - External ID: `Char` + `index=True`, pattern `*_fm_id`.
 
-**Trước khi sửa điểm trong `docs/DANGER_ZONES.md`**
-→ Chạy agent `regression-checker` (`.claude/agents/regression-checker.md`).
-→ Dùng skill phù hợp: [`odoo-extend-model`](.claude/skills/odoo-extend-model.md) · [`odoo-add-view`](.claude/skills/odoo-add-view.md) · [`odoo-add-access`](.claude/skills/odoo-add-access.md).
+**Trước khi sửa các điểm trong bảng "Danger Zones" bên dưới**
+→ Chạy test của các module bị ảnh hưởng (cột "Test bắt buộc") trên database thử nghiệm riêng, trước và sau khi sửa.
+→ Quy trình kiểm tra tác động: [`.claude/agents/regression-checker.md`](.claude/agents/regression-checker.md). Các skill `odoo-*` khác mà bản trước nhắc tới (ví dụ `odoo-extend-model`) vẫn không có trong repo; chỉ có `odoo-test`.
 
 ---
 
@@ -168,17 +122,17 @@ Khi tóm tắt phiên dài, giữ lại:
 
 ## Danger Zones — Quick Reference
 
-> Sửa các dòng này → chạy `regression-checker` trước. Chi tiết đầy đủ: `docs/DANGER_ZONES.md`.
-> ⚠ Khi line numbers thay đổi do refactor → cập nhật bảng này đồng thời.
+> Sửa các dòng này → chạy test "bắt buộc" trước và sau. Số dòng **kiểm tra lại 2026-12-03** — cập nhật bảng khi refactor.
 
 | File:line | Method | Vỡ ở đâu nếu sai | Test bắt buộc |
 |---|---|---|---|
-| `sale_order.py:768` | `sale.order.create()` | OpenClaw hook `sale_order_hooks.py:42` mất event `order.created` | `/dac_erp` + `/dac_openclaw` |
-| `sale_order.py:552` | `sale.order.write()` | Vòng lặp write↔task nếu mất flag `dac_skip_task_sync`; mất event `stage_changed` | `/dac_erp` (idempotency) |
-| `dac_work_task.py:161/168` | `dac.work.task.create/write()` | Mất notification `task_assigned/completed`; vòng lặp sync ngược order | `/dac_erp` |
-| `account_move.py:211` | `account.move.write()` | Sai trigger cọc/hoàn tất khi `payment_state='paid'` | `/dac_erp` (workflow + payment) |
-| `account_move.py:13/36/59` | `account.move.read/unlink` | Lộ hóa đơn cho Design/Production hoặc chặn nhầm | test security |
-| `page_fm_conversation_models.py` | `page.fm.conversation.write()` | Mất event `conversation.assigned/status_changed` sang OpenClaw | `/CRM_DAC` + `/dac_openclaw` |
+| `dac_erp/models/sale_order.py:795` | `sale.order.create()` | OpenClaw hook `dac_openclaw/models/sale_order_hooks.py` mất event `order.created` | `/dac_erp` + `/dac_openclaw` |
+| `dac_erp/models/sale_order.py:597` | `sale.order.write()` | Vòng lặp write↔task nếu mất flag `dac_skip_task_sync`; mất event `stage_changed` | `/dac_erp` (idempotency) |
+| `dac_erp/models/sale_order.py:570` | `sale.order.read()` | Phân quyền theo vai trò | `/dac_erp` |
+| `dac_erp/models/dac_work_task.py:339/347/395` | `dac.work.task.create/write/unlink()` | Mất notification `task_assigned/completed`; vòng lặp sync ngược order | `/dac_erp` |
+| `dac_erp/models/account_move.py:203` | `account.move.write()` | Sai trigger cọc/hoàn tất khi `payment_state='paid'` | `/dac_erp` (workflow + payment) |
+| `dac_erp/models/account_move.py:13/51` | `account.move.read/unlink` | Lộ hóa đơn cho Design/Production hoặc chặn nhầm | test security |
+| `CRM_DAC/models/page_fm_conversation_models.py:2233/2245` | `page.fm.conversation.create/write()` | Mất event `conversation.assigned/status_changed` sang OpenClaw | `/CRM_DAC` + `/dac_openclaw` |
 
 **Context flags không được xóa:**
 - `dac_skip_task_sync` — guard vòng lặp `sale.order ↔ dac.work.task`
@@ -219,4 +173,4 @@ cat addons/MODULE/security/ir.model.access.csv
 - Không tự "fix" Pancake webhook auth — tắt là có chủ đích
 - Không xóa context flags `dac_skip_*_sync` — đây là bidirectional sync guard
 - `mcp_*_log` models: Manager **chỉ có Read** là có chủ đích — không mở rộng ACL
-- Thiếu ACL `page.fm.conversation` / `page.fm.message` là known gap — xem `docs/OPEN_QUESTIONS.md §8`
+- Thiếu ACL `page.fm.conversation` / `page.fm.message` là known gap — xem `docs/HANDOVER.md` §4.2

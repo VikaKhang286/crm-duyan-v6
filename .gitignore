@@ -21,7 +21,12 @@ Thumbs.db
 .vscode/settings.json
 .git/
 .idea/
-.claude/
+# Claude Code: chia sẻ hook + skill của dự án, giữ riêng cài đặt cá nhân
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+!.claude/rules/
+!.claude/agents/
 .commandcode/
 
 # Secrets

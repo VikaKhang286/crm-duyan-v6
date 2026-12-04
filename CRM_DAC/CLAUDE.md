@@ -19,7 +19,7 @@ sync job queue, và KPI bán hàng theo ngày.
 | `models/pancake_message_sync_job.py` | pancake.message.sync.job (~762+ dòng) + pancake.message.sync.log |
 | `models/res_ext.py` | Extends res.users (pancake_id/uuid) và res.partner (pancake_id, conversation_ids) |
 | `models/kpi_sale_daily.py` | kpi.sale.daily |
-| `controllers/main.py` | `/pancake/dashboard` (auth='public'!) + `/pancake/trigger_sync_all` |
+| _(không có controller)_ | Hai route `/pancake/dashboard` và `/pancake/trigger_sync_all` từng nằm ở `controllers/main.py`; đã xóa vì gọi model `pancake.order` không tồn tại |
 
 ## Điểm dễ vỡ — DANGER ZONES (→ [`docs/DANGER_ZONES.md`](../../docs/DANGER_ZONES.md))
 
@@ -36,9 +36,9 @@ sync job queue, và KPI bán hàng theo ngày.
 `page.fm.conversation` và `page.fm.message` **không có dòng ACL riêng** trong ir.model.access.csv.
 Truy cập chỉ được kiểm soát bởi record rule (nếu có). Xem OPEN_QUESTIONS §8.
 
-### Route công khai — OPEN_QUESTIONS §3
-`/pancake/dashboard` (controllers/main.py:11) `auth='public'` — không có secret/API key.
-Bất kỳ ai cũng có thể đọc dữ liệu tổng hợp Pancake.
+### Route công khai
+Addon này hiện **không đăng ký route HTTP nào**. Route `/pancake/dashboard` (`auth='public'`) từng có nhưng
+chưa bao giờ chạy được (model `pancake.order` và template QWeb không tồn tại) nên đã bị xóa.
 
 ### Hook từ dac_openclaw
 `page.fm.conversation.write()` được `dac_openclaw/models/page_fm_conversation_hooks.py:35`

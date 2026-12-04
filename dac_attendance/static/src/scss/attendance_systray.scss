@@ -295,6 +295,39 @@
         display: none;
     }
 
+    // When shown inside the responsive DAC drawer, keep the same full status
+    // card as the desktop sidebar instead of collapsing it to an action pill.
+    body.o_web_client.dac-v6-mobile-sidebar-open .o_dac_attendance_systray {
+        width: 100% !important;
+        margin: 0 !important;
+        align-self: stretch !important;
+    }
+
+    body.o_web_client.dac-v6-mobile-sidebar-open .o_dac_attendance_box {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 4px 6px 4px 12px !important;
+        gap: 8px !important;
+        border: 1px solid #bfdbfe !important;
+        border-radius: 18px !important;
+        background: #f8fbff !important;
+    }
+
+    body.o_web_client.dac-v6-mobile-sidebar-open .o_dac_attendance_box_content {
+        display: flex !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    body.o_web_client.dac-v6-mobile-sidebar-open .o_dac_attendance_action {
+        height: 34px !important;
+        min-height: 34px !important;
+        padding: 0 14px !important;
+        flex: 0 0 auto !important;
+        font-size: 12px !important;
+    }
+
     .o_dac_attendance_action {
         height: 30px;
         padding: 0 12px;
